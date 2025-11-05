@@ -353,13 +353,22 @@ class Body():
         # self.logger.debug('screw_hole_body_support: screw_name: %s, direction: %s', screw_name, direction)
         x_offset = self.screw_hole_body_radius
         self.screw_hole_body_support_end_x = (self.case_height_extra_fill / self.screw_hole_body_support_x_factor) + x_offset
-        poly_points = [
-            [0, 0],
-            [0, self.case_height_extra_fill],
-            [x_offset, self.case_height_extra_fill],
-            # [(self.case_height_extra_fill / self.screw_hole_body_support_x_factor) + x_offset, 0]
-            [self.screw_hole_body_support_end_x, 0]
-        ]
+
+        if self.parameters.screw_bottom:
+            poly_points = [
+                    [0,                                     0],
+                    [x_offset,                              0],
+                    [self.screw_hole_body_support_end_x /2, self.case_height_extra_fill],
+                    [0,                                     self.case_height_extra_fill],
+                    ]
+        else:
+            poly_points = [
+                    [0,                                  0],
+                    [0,                                  self.case_height_extra_fill],
+                    [x_offset,                           self.case_height_extra_fill],
+                    [self.screw_hole_body_support_end_x, 0],
+                    ]
+
         poly_path = [[0, 1, 2, 3]]
 
         # self.logger.debug(poly_points)

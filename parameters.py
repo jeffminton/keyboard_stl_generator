@@ -97,6 +97,7 @@ class Parameters():
 
         self.simple_test = False
 
+        self.screw_bottom = False
         self.screw_count = 4
         self.screw_diameter = 4
         self.screw_edge_inset = 7

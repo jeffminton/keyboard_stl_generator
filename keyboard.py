@@ -258,8 +258,9 @@ class Keyboard():
             # Remove screw holes from top top_assembly
             top_assembly -= screw_hole_collection
 
-            bottom_assembly = screw_hole_body_collection
-            bottom_assembly -= screw_hole_collection
+            if not self.parameters.screw_bottom:
+                bottom_assembly = screw_hole_body_collection
+                bottom_assembly -= screw_hole_collection
 
         body_block = self.body.case(body_block_only = True)
         
@@ -389,6 +390,10 @@ class Keyboard():
                 screw_hole_body_scaled_collection = rotate(self.parameters.tilt, [1, 0, 0]) ( screw_hole_body_scaled_collection )
             body_block = rotate(self.parameters.tilt, [1, 0, 0]) ( body_block )
 
+        if self.parameters.screw_bottom:
+            top_assembly += screw_hole_body_scaled_collection
+            top_assembly -= screw_hole_collection
+
         # Remove bottom block to make bottom of case flat
         top_assembly -= bottom_diff_plate
         bottom_assembly -= down(self.parameters.bottom_cover_thickness) ( bottom_diff_plate )
@@ -430,7 +435,7 @@ class Keyboard():
 
 
         if top == True or plate_only == True:
-            if screw_hole_body_scaled_collection is not None:
+            if screw_hole_body_scaled_collection is not None and not self.parameters.screw_bottom:
                 return (top_assembly - screw_hole_body_scaled_collection)
             else:
                 return top_assembly
